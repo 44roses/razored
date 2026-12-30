@@ -2,11 +2,19 @@
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-green.svg)](./LICENSE)
 [![Platform: Windows x64](https://img.shields.io/badge/Platform-Windows%20x64-00d26a.svg)](#)
-[![Release: v1.0.0-beta.1](https://img.shields.io/badge/Status-v1.0.0--beta.1-f59e0b.svg)](#hardware-support-matrix)
+[![Release: v1.0.0-beta.1](https://img.shields.io/badge/Release-v1.0.0--beta.1-f59e0b.svg)](https://github.com/44roses/razored/releases)
 
 **EN:** **100% offline native Windows** open-source configurator for Razer peripherals. **Zero network requests, zero open ports, zero telemetry**. Lightweight **~3.2 MB** native executable, **~4-5 MB RAM & 0% CPU in tray** (WebView2 is destroyed when minimized), **zero-resident onboard storage** by default, no forced autostart, and no background cloud services.  
 **RU:** **Полностью офлайн нативный Windows-конфигуратор** с открытым исходным кодом для периферии Razer - **ноль сетевых запросов, ноль открытых портов, ноль телеметрии**. Нативный бинарник **~3.2 МБ**, **~4-5 МБ ОЗУ и 0% CPU в трее** (WebView2 выгружается при сворачивании), запись настроек напрямую во встроенную память мыши без обязательного фонового процесса.
 
+## Download
+
+Grab the latest build from **[GitHub Releases](https://github.com/44roses/razored/releases)**:
+
+- **`Razored-portable-x64.exe`** (~3.2 MB) — standalone single executable, no installation required.
+- **`Razored-setup-x64.exe`** (~1.3 MB) — standard Windows NSIS installer.
+
+> *Requires Windows 10/11 x64 with Microsoft Edge WebView2 Runtime (pre-installed on almost all modern Windows systems).*
 ---
 
 ## Hardware Support Matrix
