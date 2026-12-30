@@ -4,8 +4,8 @@
 [![Platform: Windows x64](https://img.shields.io/badge/Platform-Windows%20x64-00d26a.svg)](#)
 [![Release: v1.0.0-beta.1](https://img.shields.io/badge/Status-v1.0.0--beta.1-f59e0b.svg)](#hardware-support-matrix)
 
-**EN:** **100% offline native Windows** open-source configurator for Razer peripherals — **zero network requests, zero open ports, zero telemetry**. Lightweight **~3.2 MB** native executable, **~4–5 MB RAM & 0% CPU in tray** (WebView2 is destroyed when minimized), **zero-resident onboard storage** by default, no forced autostart, and no background cloud services.  
-**RU:** **Полностью офлайн нативный Windows-конфигуратор** с открытым исходным кодом для периферии Razer — **ноль сетевых запросов, ноль открытых портов, ноль телеметрии**. Нативный бинарник **~3.2 МБ**, **~4–5 МБ ОЗУ и 0% CPU в трее** (WebView2 выгружается при сворачивании), запись настроек напрямую во встроенную память мыши без обязательного фонового процесса.
+**EN:** **100% offline native Windows** open-source configurator for Razer peripherals. **Zero network requests, zero open ports, zero telemetry**. Lightweight **~3.2 MB** native executable, **~4-5 MB RAM & 0% CPU in tray** (WebView2 is destroyed when minimized), **zero-resident onboard storage** by default, no forced autostart, and no background cloud services.  
+**RU:** **Полностью офлайн нативный Windows-конфигуратор** с открытым исходным кодом для периферии Razer — **ноль сетевых запросов, ноль открытых портов, ноль телеметрии**. Нативный бинарник **~3.2 МБ**, **~4-5 МБ ОЗУ и 0% CPU в трее** (WebView2 выгружается при сворачивании), запись настроек напрямую во встроенную память мыши без обязательного фонового процесса.
 
 ---
 
@@ -15,7 +15,7 @@ Razored ships with a built-in 291-PID USB registry sourced from OpenRazer plus a
 
 | Device Class | Support Tier | What Works Today |
 | :--- | :--- | :--- |
-| **Razer Viper V2 Pro** (`0x00A5` wired, `0x00A6` wireless dongle) | **Live-verified** | Detection, wired+wireless merge, firmware/serial read, live battery & charging, wireless sleep detection, DPI (X/Y) & 5 onboard stages, 125–1000 Hz polling, Windows pointer acceleration / 6/11 check, tray quick actions, game profiles, Smart Polling. |
+| **Razer Viper V2 Pro** (`0x00A5` wired, `0x00A6` wireless dongle) | **Live-verified** | Detection, wired+wireless merge, firmware/serial read, live battery & charging, wireless sleep detection, DPI (X/Y) & 5 onboard stages, 125-1000 Hz polling, Windows pointer acceleration / 6/11 check, tray quick actions, game profiles, Smart Polling. |
 | **Other Razer mice** (119 PIDs in registry + HID mouse fallback) | **Core supported / Experimental writes gated** | Read snapshot + core onboard settings (`DPI`, stages, classic polling, sleep/low-battery, lighting). Higher-risk writes (8 kHz HyperPolling V2, LOD, button remapping, smart scroll) require opting in to **Settings → Experimental hardware writes**. |
 | **Keyboards, headsets & accessories** (126 keyboards, 14 headsets, 30 accessories) | **Early experimental / read-only by default** | Metadata/diagnostics read safely without triggering mouse commands or bogus 0%/Sleeping battery states. All writes (Rapid Trigger, key remaps, Game Mode, headset EQ/sidetone, dock/mat lighting) are gated behind **Experimental** mode in both TypeScript and Rust. **Help us verify them** via Diagnostics JSON reports or USBPcap dumps! |
 
@@ -27,8 +27,8 @@ Razored ships with a built-in 291-PID USB registry sourced from OpenRazer plus a
 
 - **100% Offline Native Windows App:** Pure native Tauri v2 + Win32 HID desktop application with zero network requests, zero open local ports, zero telemetry, and a strict CSP.
 - **Zero-Resident Onboard Mode:** DPI, stages, polling rate, sleep timer, and lighting write directly to onboard memory (`VARSTORE`) and persist even after closing Razored completely.
-- **Ultra-Light Tray Mode (Optional):** Closing to tray destroys WebView2 (~80–150 MB freed), leaving only a ~4–5 MB Rust process with 0% idle CPU, event-driven Win32 USB/foreground/sleep hooks, native DPI-scaled tray battery icon, and native Windows low-battery notifications.
-- **Performance & Windows Pointer Hygiene:** Independent X/Y DPI, 1–5 onboard stages with physical LED colors, polling rate + live USB polling checker, plus built-in **Windows Pointer Settings** (one-click disable for Enhance Pointer Precision and check/reset for 6/11 `1:1` pointer speed).
+- **Ultra-Light Tray Mode (Optional):** Closing to tray destroys WebView2 (~80-150 MB freed), leaving only a ~4-5 MB Rust process with 0% idle CPU, event-driven Win32 USB/foreground/sleep hooks, native DPI-scaled tray battery icon, and native Windows low-battery notifications.
+- **Performance & Windows Pointer Hygiene:** Independent X/Y DPI, 1-5 onboard stages with physical LED colors, polling rate + live USB polling checker, plus built-in **Windows Pointer Settings** (one-click disable for Enhance Pointer Precision and check/reset for 6/11 `1:1` pointer speed).
 - **Game Profiles & Smart Polling:** Automatic per-`.exe` DPI/polling switching and low-battery polling rate drop. DPI switches use volatile RAM writes (`NOSTORE`), extended 8 kHz V2 polling (`0x00/0x40`) supports volatile `NOSTORE` writes, and classic polling (`0x00/0x05`) is non-volatile in Razer firmware and automatically skipped when unchanged.
 - **First-Connection Onboard Backup:** Captures an automatic read-only snapshot of your device's initial settings (once real values are read) so you can restore them anytime from **Diagnostics**.
 - **11 Languages:** EN, RU, UK, KK, ES, FR, DE, PL, PT, TR, ZH with automatic Windows UI language detection.
