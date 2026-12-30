@@ -24,6 +24,9 @@ Grab the latest build from **[GitHub Releases](https://github.com/44roses/razore
 <p align="center">
   <img src="https://github.com/user-attachments/assets/7cde10a9-2345-42a0-9b1d-0fe7aecf90df" alt="Razored in Windows Task Manager — 4.5 MB RAM, 0% CPU in tray" width="750" />
 </p>
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/d83ad296-8bc8-4ec5-bd5d-b8b969ba275b" alt="Razored battery icon in tray" />
+</p>
 ---
 
 ## Hardware Support Matrix
