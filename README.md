@@ -9,10 +9,11 @@
 
 ## Download
 
-Grab the latest build from **[GitHub Releases](https://github.com/44roses/razored/releases)**:
+Grab the latest build from **[GitHub Releases](https://github.com/44roses/razored/releases/tag/v1.0.0-beta.1)**:
 
-- **`Razored-portable-x64.exe`** (~3.2 MB) — standalone single executable, no installation required.
-- **`Razored-setup-x64.exe`** (~1.3 MB) — standard Windows NSIS installer.
+- **[`Razored-portable-x64.exe`](https://github.com/44roses/razored/releases/download/v1.0.0-beta.1/Razored-portable-x64.exe)** (~3.2 MB) — standalone single executable, no installation required.
+- **[`Razored-setup-x64.exe`](https://github.com/44roses/razored/releases/download/v1.0.0-beta.1/Razored-setup-x64.exe)** (~1.3 MB) — standard Windows NSIS installer.
+- **[`SHA256SUMS.txt`](https://github.com/44roses/razored/releases/download/v1.0.0-beta.1/SHA256SUMS.txt)** — checksums for verification.
 
 > *Requires Windows 10/11 x64 with Microsoft Edge WebView2 Runtime (pre-installed on almost all modern Windows systems).*
 ## Screenshots
