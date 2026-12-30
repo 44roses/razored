@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+target/
+apps/web/src-tauri/target/
+.vite/
+*.tsbuildinfo
+release-portable/
+release-installers/
+release-assets/
+final-release/
+signed-assets/
+
+# Logs & env
+*.log
+*.bak
+.env
+.env.local
+
+# OS & IDE junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local scratch / PoC
+poc/

@@ -1,0 +1,16 @@
+{
+  "name": "razored",
+  "version": "1.0.0-beta.1",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:ui": "npm -w @razored/web run dev",
+    "build:ui": "npm -w @razored/web run build",
+    "test:core": "node --test packages/core/tests/protocol.test.ts",
+    "dev:tauri": "npm -w @razored/web run tauri dev",
+    "build:tauri": "npm -w @razored/web run tauri build"
+  }
+}

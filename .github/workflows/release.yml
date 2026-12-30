@@ -1,0 +1,189 @@
+name: Build & Release Razored (Windows x64)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    outputs:
+      artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify tag matches package versions
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $tauriVersion = (Get-Content "apps/web/src-tauri/tauri.conf.json" -Raw | ConvertFrom-Json).version
+          $rootPkgVersion = (Get-Content "package.json" -Raw | ConvertFrom-Json).version
+          $webPkgVersion = (Get-Content "apps/web/package.json" -Raw | ConvertFrom-Json).version
+          $corePkgVersion = (Get-Content "packages/core/package.json" -Raw | ConvertFrom-Json).version
+          $cargoToml = Get-Content "apps/web/src-tauri/Cargo.toml" -Raw
+          if ($cargoToml -notmatch '(?m)^version\s*=\s*"([^"]+)"') {
+            throw "Could not parse version from Cargo.toml"
+          }
+          $cargoVersion = $Matches[1]
+
+          foreach ($pair in @(
+            @("tauri.conf.json", $tauriVersion),
+            @("Cargo.toml", $cargoVersion),
+            @("package.json", $rootPkgVersion),
+            @("apps/web/package.json", $webPkgVersion),
+            @("packages/core/package.json", $corePkgVersion)
+          )) {
+            $file = $pair[0]
+            $version = $pair[1]
+            if ("v$version" -ne $tag) {
+              throw "Version mismatch in ${file}: v$version does not match tag $tag"
+            }
+          }
+          Write-Host "All package versions match tag $tag"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.18"
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "apps/web/src-tauri -> target"
+
+      - run: npm ci
+
+      - name: Run protocol and Rust unit tests
+        run: |
+          npm run test:core
+          cargo test --locked --manifest-path apps/web/src-tauri/Cargo.toml
+
+      - name: Build Razored portable binary and NSIS installer
+        working-directory: apps/web
+        run: npx tauri build
+
+      - name: Stage release artifacts & SHA256
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path release-portable | Out-Null
+          New-Item -ItemType Directory -Force -Path release-installers | Out-Null
+
+          $exe = "apps\web\src-tauri\target\release\razored.exe"
+          if (-not (Test-Path $exe)) { throw "Expected binary not found: $exe" }
+          Copy-Item $exe "release-portable\Razored-portable-x64.exe"
+
+          $nsis = Get-ChildItem -Path "apps\web\src-tauri\target\release\bundle\nsis" -Filter "*-setup.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $nsis) { throw "Expected NSIS installer not found" }
+          Copy-Item $nsis.FullName "release-installers\Razored-setup-x64.exe"
+
+          $allFiles = @()
+          $allFiles += Get-Item "release-portable\Razored-portable-x64.exe"
+          $allFiles += Get-ChildItem -Path "release-installers" -File
+          $sums = foreach ($f in $allFiles) {
+            $h = (Get-FileHash $f.FullName -Algorithm SHA256).Hash
+            "$h  $($f.Name)"
+          }
+          $sums | Out-File -Encoding ascii "release-installers\SHA256SUMS.txt"
+
+      - name: Upload unsigned portable artifact (for SignPath)
+        id: upload-unsigned
+        uses: actions/upload-artifact@v4
+        with:
+          name: razored-unsigned-x64
+          path: release-portable/Razored-portable-x64.exe
+          retention-days: 7
+
+      - name: Upload installer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: razored-installers-x64
+          path: release-installers/
+          retention-days: 7
+
+  # Free Open-Source Code Signing via SignPath Foundation (https://signpath.org)
+  # Automatically activates for tagged releases once repository secrets/variables are configured:
+  #   Secret:   SIGNPATH_API_TOKEN
+  #   Variable: SIGNPATH_ORG_ID
+  #   Variable: SIGNPATH_PROJECT_SLUG
+  sign-and-release-windows:
+    needs: build-windows
+    if: startsWith(github.ref, 'refs/tags/v') && vars.SIGNPATH_ORG_ID != '' && vars.SIGNPATH_PROJECT_SLUG != ''
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Submit signing request to SignPath Foundation
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORG_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: release-signing
+          artifact-configuration-slug: portable-exe
+          github-artifact-id: ${{ needs.build-windows.outputs.artifact-id }}
+          wait-for-completion: true
+          output-artifact-directory: signed-assets
+
+      - name: Download installer artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: razored-installers-x64
+          path: final-release
+
+      - name: Assemble signed release & SHA256SUMS
+        shell: pwsh
+        run: |
+          $signedExe = Get-ChildItem -Path "signed-assets" -Filter "*.exe" -Recurse | Select-Object -First 1
+          if (-not $signedExe) { throw "Signed executable not found in signed-assets." }
+          New-Item -ItemType Directory -Force -Path final-release | Out-Null
+          Remove-Item -Force -ErrorAction SilentlyContinue "final-release\SHA256SUMS.txt"
+          Copy-Item $signedExe.FullName "final-release\Razored-portable-x64.exe"
+          $sums = Get-ChildItem -Path "final-release" -File | Sort-Object Name | ForEach-Object {
+            $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash
+            "$h  $($_.Name)"
+          }
+          $sums | Out-File -Encoding ascii "final-release\SHA256SUMS.txt"
+
+      - name: Publish Signed GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          generate_release_notes: true
+          files: |
+            final-release/Razored-portable-x64.exe
+            final-release/Razored-setup-x64.exe
+            final-release/SHA256SUMS.txt
+
+  release-unsigned-windows:
+    needs: build-windows
+    if: startsWith(github.ref, 'refs/tags/v') && (vars.SIGNPATH_ORG_ID == '' || vars.SIGNPATH_PROJECT_SLUG == '')
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download unsigned portable artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: razored-unsigned-x64
+          path: release-assets
+
+      - name: Download installer artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: razored-installers-x64
+          path: release-assets
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          generate_release_notes: true
+          files: |
+            release-assets/Razored-portable-x64.exe
+            release-assets/Razored-setup-x64.exe
+            release-assets/SHA256SUMS.txt

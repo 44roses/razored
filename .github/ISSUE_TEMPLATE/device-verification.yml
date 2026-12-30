@@ -1,0 +1,77 @@
+name: Device Verification Report
+description: Report how Razored works on your Razer mouse, keyboard, or headset (and help expand verified hardware support)
+title: "[Device] <Model Name> (PID 0x____)"
+labels: ["device-verification"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping verify Razer hardware on Razored!
+        Please attach the JSON file from **Diagnostics → Export Diagnostics** below (your full serial number is automatically redacted before export).
+
+  - type: input
+    id: model
+    attributes:
+      label: Device Model & USB PID
+      description: Shown in Diagnostics → Device Information (e.g. Razer DeathAdder V3 Pro — 0x1532 : 0x00B7)
+      placeholder: "Razer DeathAdder V3 Pro (0x00B7)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Device Category
+      options:
+        - Mouse
+        - Keyboard
+        - Headset
+        - Accessory / Dock
+    validations:
+      required: true
+
+  - type: dropdown
+    id: connection
+    attributes:
+      label: Connection Type
+      options:
+        - Wired USB
+        - 2.4 GHz Wireless Dongle
+        - HyperPolling 4K / 8K Dongle
+        - Both Wired & Wireless
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Razored Version & Windows Version
+      placeholder: "v1.0.0-beta.1 on Windows 11 24H2"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: What Worked?
+      description: Check every feature that worked accurately on your hardware.
+      options:
+        - label: Device detected with correct name and category
+        - label: Firmware version and serial number read cleanly
+        - label: Battery percentage & charging status accurate (wireless / charging)
+        - label: DPI (X/Y) read & write
+        - label: Onboard DPI stages (1–5) read & write
+        - label: Polling rate read & write (125–1000 Hz)
+        - label: Extended polling rate 2000–8000 Hz (Experimental mode)
+        - label: Chroma RGB brightness & effects
+        - label: Sleep timer & low-battery threshold
+        - label: Experimental writes (LOD / Button remap / Smart Scroll / Rapid Trigger / Audio EQ)
+
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics JSON & Notes
+      description: Drag-and-drop your `*-diagnostics.json` file here (or paste relevant snippets), describe any issues, and mention if you can share a USBPcap capture for keyboards/headsets.
+      placeholder: "Drop your *-diagnostics.json file here and add any notes..."
+    validations:
+      required: true
