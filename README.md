@@ -5,7 +5,7 @@
 [![Release: v1.0.0-beta.1](https://img.shields.io/badge/Status-v1.0.0--beta.1-f59e0b.svg)](#hardware-support-matrix)
 
 **EN:** **100% offline native Windows** open-source configurator for Razer peripherals. **Zero network requests, zero open ports, zero telemetry**. Lightweight **~3.2 MB** native executable, **~4-5 MB RAM & 0% CPU in tray** (WebView2 is destroyed when minimized), **zero-resident onboard storage** by default, no forced autostart, and no background cloud services.  
-**RU:** **Полностью офлайн нативный Windows-конфигуратор** с открытым исходным кодом для периферии Razer — **ноль сетевых запросов, ноль открытых портов, ноль телеметрии**. Нативный бинарник **~3.2 МБ**, **~4-5 МБ ОЗУ и 0% CPU в трее** (WebView2 выгружается при сворачивании), запись настроек напрямую во встроенную память мыши без обязательного фонового процесса.
+**RU:** **Полностью офлайн нативный Windows-конфигуратор** с открытым исходным кодом для периферии Razer - **ноль сетевых запросов, ноль открытых портов, ноль телеметрии**. Нативный бинарник **~3.2 МБ**, **~4-5 МБ ОЗУ и 0% CPU в трее** (WebView2 выгружается при сворачивании), запись настроек напрямую во встроенную память мыши без обязательного фонового процесса.
 
 ---
 
@@ -39,7 +39,7 @@ Razored ships with a built-in 291-PID USB registry sourced from OpenRazer plus a
 
 During the `v1.0.0-beta.1` phase (until our **SignPath Foundation** open-source code signing approval is granted), `Razored-portable-x64.exe` and `Razored-setup-x64.exe` are **unsigned**, so Windows Defender SmartScreen may display *"Windows protected your PC"*.
 
-- Every official release binary is built from public source on GitHub-hosted runners (`.github/workflows/release.yml`) — never uploaded from a local machine.
+- Every official release binary is built from public source on GitHub-hosted runners (`.github/workflows/release.yml`) - never uploaded from a local machine.
 - Once SignPath Foundation approval is active, `Razored-portable-x64.exe` will be signed via SignPath Foundation (`Razored-setup-x64.exe` remains unsigned unless added to the signing policy).
 - Verify your download against `SHA256SUMS.txt` attached to the release:
   ```powershell
@@ -70,6 +70,6 @@ Push a version tag matching `tauri.conf.json`, `Cargo.toml`, and workspace `pack
 
 ## License
 
-Licensed under the **GNU General Public License v3.0** — see [LICENSE](./LICENSE).
+Licensed under the **GNU General Public License v3.0** - see [LICENSE](./LICENSE).
 
 > *Disclaimer: Razored is an independent, unofficial open-source project licensed under GPL-3.0. Not affiliated with or endorsed by Razer Inc.*
